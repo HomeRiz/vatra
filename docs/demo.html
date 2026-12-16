@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vatra – live demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1115; color: #e8e8ea; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .bar { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .group { display: inline-flex; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; overflow: hidden; }
+  .group button { font: inherit; font-size: 14px; color: inherit; background: transparent; border: 0; padding: 6px 14px; cursor: pointer; }
+  .group button[aria-pressed="true"] { background: rgba(242,107,42,.28); }
+  .bar small { color: #9a9aa3; flex-basis: 100%; text-align: center; }
+  body.bare .bar { display: none; }
+  #frame { display: block; width: 100%; height: calc(100% - 82px); border: 0; }
+  body.bare #frame { height: 100%; }
+  #fail { display: none; padding: 32px; text-align: center; color: #9a9aa3; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="group" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="ro">Română</button>
+  </div>
+  <small id="hint"></small>
+</div>
+<iframe id="frame" title="Vatra panel demo"></iframe>
+<div id="fail"></div>
+<script src="demo/fixtures.js"></script>
+<script type="module">
+// The real panel of the latest Vatra release, on a made-up house. On the website it comes
+// from the repository through jsDelivr, at the tag of the latest release; opened from a copy
+// of the repository, it comes from the files of that copy. The add-on's API is answered by
+// demo/fixtures.js: nothing leaves the browser.
+const REPO = "RazvanR1/Vatra";
+const params = new URLSearchParams(location.search);
+const local = !location.hostname.endsWith("github.io");
+const latestTag = async () => {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+    if (r.ok) return (await r.json()).tag_name || "main";
+  } catch (e) { /* offline or rate limited: the main branch */ }
+  return "main";
+};
+const base = local ? "../" : `https://cdn.jsdelivr.net/gh/${REPO}@${await latestTag()}/`;
+const APP = `${base}ha_home_brain/app/`;
+
+const HINT = {
+  en: "A made-up house: approve a habit, pick a period in Costs, ask Jarvis what something cost. Nothing leaves your browser.",
+  ro: "O casă inventată: aprobă un obicei, alege o perioadă la Costuri, întreabă-l pe Jarvis cât a costat ceva. Nimic nu pleacă din browser.",
+};
+let lang = params.get("lang") || ((navigator.language || "").startsWith("ro") ? "ro" : "en");
+if (params.get("bare") === "1") document.body.classList.add("bare");
+
+let html = "";
+const locales = {};
+const locale = async (code) => {
+  if (!locales[code]) locales[code] = fetch(`${APP}locales/${code}.json`).then((r) => (r.ok ? r.json() : { panel: {} })).catch(() => ({ panel: {} }));
+  return locales[code];
+};
+
+const show = async () => {
+  document.documentElement.lang = lang;
+  document.getElementById("hint").textContent = HINT[lang] || HINT.en;
+  for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  const demo = window.makeVatraDemo(lang);
+  const frame = document.getElementById("frame");
+  const start = params.get("tab") || "home";
+  // The panel calls fetch("api/..."): answered here, in the parent page.
+  window.__vatra = async (path, init) => {
+    const method = (init && init.method) || "GET";
+    const m = /api\/i18n\/(\w+)/.exec(path);
+    if (m) {
+      const [en, cur] = await Promise.all([locale("en"), locale(m[1])]);
+      return { ...en.panel, ...cur.panel };
+    }
+    let body = null;
+    try { body = init && init.body ? JSON.parse(init.body) : null; } catch (e) { body = null; }
+    return demo.handle(path, method, body);
+  };
+  const shim = `<script>
+    try { localStorage.setItem("vatra_lang", ${JSON.stringify(lang)}); } catch (e) {}
+    const real = window.fetch.bind(window);
+    window.fetch = async (url, init) => {
+      const u = String(url);
+      if (!u.startsWith("api/")) return real(url, init);
+      const data = await parent.__vatra(u, init);
+      return new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json" } });
+    };
+    window.confirm = () => true;
+    addEventListener("load", () => setTimeout(() => { document.querySelector('[data-t="${start}"]')?.click(); if (typeof refresh === "function") refresh(); }, 400));
+  <\/script>`;
+  frame.srcdoc = html.replace(/<head>/i, "<head>" + shim);
+};
+
+try {
+  const r = await fetch(`${APP}static/index.html`);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  html = await r.text();
+  await show();
+} catch (err) {
+  const fail = document.getElementById("fail");
+  fail.style.display = "block";
+  fail.textContent = `The demo could not load: ${err.message}`;
+}
+for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => { lang = b.dataset.lang; show(); });
+</script>
+</body>
+</html>

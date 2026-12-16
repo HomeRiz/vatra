@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vatra – the local brain for Home Assistant</title>
+<meta name="description" content="Vatra learns your home: turns habits into automations, flags what's unusual, shows what every device really costs and answers by voice. Free, open source, 100% local, for Home Assistant.">
+<meta property="og:title" content="Vatra – the local brain for Home Assistant">
+<meta property="og:description" content="Habits into automations, alerts that make sense, real costs from your invoices and a voice assistant. Free, open source and local.">
+<meta property="og:image" content="https://razvanr1.github.io/Vatra/screenshots/costs.png">
+<meta property="og:url" content="https://razvanr1.github.io/Vatra/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = null;
+    try { saved = localStorage.getItem("vatra-lang"); } catch (e) {}
+    var lang = q || saved || ((navigator.language || "").indexOf("ro") === 0 ? "ro" : "en");
+    document.documentElement.dataset.lang = lang === "ro" ? "ro" : "en";
+    document.documentElement.lang = document.documentElement.dataset.lang;
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar-pill">
+    <a class="logo" href="#"><img src="brand/icon.svg" alt="">Vatra</a>
+    <nav class="nav">
+      <a href="#features"><span lang="en">Features</span><span lang="ro">Funcții</span></a>
+      <a href="#play">Demo</a>
+      <a href="#install"><span lang="en">Install</span><span lang="ro">Instalare</span></a>
+      <a href="https://github.com/RazvanR1/Vatra">GitHub</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="ro">RO</button></div>
+    <a class="get" href="#install"><span lang="en">Get it</span><span lang="ro">Instalează</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="pill" href="https://github.com/RazvanR1/Vatra/releases"><span class="dot"></span><span id="ver"><span lang="en">New release</span><span lang="ro">Versiune nouă</span></span> · <span lang="en">Home Assistant app</span><span lang="ro">Aplicație Home Assistant</span></a>
+    <h1><span lang="en">The local brain<br>for your home.</span><span lang="ro">Creierul local<br>al casei tale.</span></h1>
+    <p class="sub"><span lang="en">Vatra learns how your home works, turns habits into automations, tells you what's wrong and what everything really costs. Free, local, open source.</span><span lang="ro">Vatra învață cum funcționează casa ta, transformă obiceiurile în automatizări, îți spune ce nu e în regulă și cât costă de fapt totul. Gratuit, local, open source.</span></p>
+    <div class="actions">
+      <a class="btn dark" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FRazvanR1%2FVatra"><span lang="en">Add to Home Assistant</span><span lang="ro">Adaugă în Home Assistant</span></a>
+      <a class="btn" href="#play"><span lang="en">Try the demo</span><span lang="ro">Încearcă demo-ul</span></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <div class="phone-wrap">
+        <div class="phone" aria-hidden="true"><div class="screen">
+          <div class="clock" id="clock">18:40</div>
+          <div class="date" id="date"></div>
+          <div class="notes" id="notes"></div>
+        </div></div>
+      </div>
+      <div class="console">
+        <div>
+          <div class="c-label">Jarvis</div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="c-label"><span lang="en">This month, per device</span><span lang="ro">Luna asta, pe dispozitiv</span></div>
+          <div class="costs" id="costs" style="margin-top:12px"></div>
+          <div class="c-note" style="margin-top:10px"><span lang="en">At 1.156 lei/kWh, read from your last electricity invoice.</span><span lang="ro">La 1,156 lei/kWh, citit din ultima ta factură de curent.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="principles">
+  <div class="wrap grid3">
+    <div class="reveal"><span class="num">01</span><h2><span lang="en">Learns the home</span><span lang="ro">Învață casa</span></h2><p><span lang="en">Finds what you do every day, tests it on your history and proposes an automation. Nothing changes until you tap yes.</span><span lang="ro">Găsește ce faci în fiecare zi, testează pe istoricul tău și îți propune o automatizare. Nimic nu se schimbă până nu apeși da.</span></p></div>
+    <div class="reveal"><span class="num">02</span><h2><span lang="en">Watches over it</span><span lang="ro">Are grijă de ea</span></h2><p><span lang="en">Devices offline, batteries, unusual consumption, a mode that keeps flapping – grouped, quiet at night, never spam.</span><span lang="ro">Dispozitive picate, baterii, consum neobișnuit, un mod care tot comută – grupate, liniștite noaptea, fără spam.</span></p></div>
+    <div class="reveal"><span class="num">03</span><h2><span lang="en">Knows the cost</span><span lang="ro">Știe costul</span></h2><p><span lang="en">Reads your invoices and shows what every device cost, this month and on the next bill.</span><span lang="ro">Citește facturile și îți arată cât a costat fiecare aparat, luna asta și pe factura următoare.</span></p></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow"><span lang="en">Features</span><span lang="ro">Funcții</span></span><h2><span lang="en">One app, the whole house.</span><span lang="ro">O aplicație, toată casa.</span></h2></div>
+    <div class="feats reveal">
+      <div class="f"><h3><span lang="en">Habits → automations</span><span lang="ro">Obiceiuri → automatizări</span></h3><p><span lang="en">Backtested on your history, created only with your OK, undoable.</span><span lang="ro">Testate pe istoricul tău, create doar cu acordul tău, reversibile.</span></p></div>
+      <div class="f"><h3><span lang="en">Alerts that make sense</span><span lang="ro">Alerte cu sens</span></h3><p><span lang="en">Grouped per device, quiet hours, daily limit, one tap to ignore.</span><span lang="ro">Grupate pe dispozitiv, ore de liniște, limită zilnică, ignorare dintr-o atingere.</span></p></div>
+      <div class="f"><h3><span lang="en">Unusual, explained</span><span lang="ro">Neobișnuit, explicat</span></h3><p><span lang="en">Learns what's normal for every sensor and says why something isn't.</span><span lang="ro">Învață ce e normal pentru fiecare senzor și îți spune de ce ceva nu e.</span></p></div>
+      <div class="f"><h3><span lang="en">Real costs</span><span lang="ro">Costuri reale</span></h3><p><span lang="en">Invoices from Paperless-ngx, gas from E·ON, any period you pick.</span><span lang="ro">Facturi din Paperless-ngx, gaz din E·ON, orice perioadă alegi.</span></p></div>
+      <div class="f"><h3><span lang="en">New bill check</span><span lang="ro">Verificare factură</span></h3><p><span lang="en">Compared with the last one: per day, per kWh, the device that used most.</span><span lang="ro">Comparată cu cea anterioară: pe zi, pe kWh, aparatul care a consumat cel mai mult.</span></p></div>
+      <div class="f"><h3><span lang="en">Jarvis, by voice</span><span lang="ro">Jarvis, vocal</span></h3><p><span lang="en">Assist agent: "what did the server cost this month?"</span><span lang="ro">Agent Assist: „cât m-a costat serverul luna asta?”</span></p></div>
+      <div class="f"><h3><span lang="en">Local AI agents</span><span lang="ro">Agenți AI locali</span></h3><p><span lang="en">Energy, climate and security, on Ollama or any OpenAI-compatible server.</span><span lang="ro">Energie, climă și securitate, pe Ollama sau orice server compatibil OpenAI.</span></p></div>
+      <div class="f"><h3><span lang="en">Mode monitor</span><span lang="ro">Monitor de moduri</span></h3><p><span lang="en">Watches the modes of systems you built yourself, without touching them.</span><span lang="ro">Urmărește modurile sistemelor făcute de tine, fără să le atingă.</span></p></div>
+      <div class="f"><h3><span lang="en">Vacation mode</span><span lang="ro">Modul vacanță</span></h3><p><span lang="en">An empty house gets closer attention, by itself.</span><span lang="ro">Casa goală e urmărită mai atent, de la sine.</span></p></div>
+      <div class="f"><h3><span lang="en">Clean up</span><span lang="ro">Curățenie</span></h3><p><span lang="en">Finds devices that died long ago and offers to retire them.</span><span lang="ro">Găsește dispozitivele moarte de mult și îți propune să le scoți.</span></p></div>
+      <div class="f"><h3><span lang="en">Reports</span><span lang="ro">Rapoarte</span></h3><p><span lang="en">Weekly and monthly: cost, alerts, new automations.</span><span lang="ro">Săptămânal și lunar: cost, alerte, automatizări noi.</span></p></div>
+      <div class="f"><h3><span lang="en">You stay in charge</span><span lang="ro">Tu decizi</span></h3><p><span lang="en">Approvals on the phone, safety rules, areas it only watches.</span><span lang="ro">Aprobări pe telefon, reguli de siguranță, zone doar urmărite.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Demo</span><h2><span lang="en">The real panel, on a made-up house.</span><span lang="ro">Panoul adevărat, pe o casă inventată.</span></h2>
+      <p><span lang="en">From the latest release. Approve a habit, pick a period in Costs, ask Jarvis what something cost.</span><span lang="ro">Din ultima versiune. Aprobă un obicei, alege o perioadă la Costuri, întreabă-l pe Jarvis cât a costat ceva.</span></p></div>
+    <div class="play reveal"><iframe id="play-frame" src="demo.html?bare=1" title="Vatra panel demo" loading="lazy"></iframe></div>
+    <p class="more"><a id="play-full" href="demo.html" target="_blank" rel="noopener"><span lang="en">Open full screen</span><span lang="ro">Deschide pe tot ecranul</span> ↗</a></p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow"><span lang="en">Install</span><span lang="ro">Instalare</span></span><h2><span lang="en">Three steps.</span><span lang="ro">Trei pași.</span></h2></div>
+    <ol class="steps reveal">
+      <li><span class="num">01</span><h3><span lang="en">Add the repository</span><span lang="ro">Adaugă repository-ul</span></h3><p><span lang="en">One click opens Home Assistant with Vatra's app repository filled in.</span><span lang="ro">Un clic deschide Home Assistant cu repository-ul Vatra completat.</span></p><a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FRazvanR1%2FVatra"><span lang="en">Add</span><span lang="ro">Adaugă</span> →</a></li>
+      <li><span class="num">02</span><h3><span lang="en">Install and open</span><span lang="ro">Instalează și deschide</span></h3><p><span lang="en">Install Vatra, start it, open it from the sidebar. The setup guide picks your phones and people – no YAML.</span><span lang="ro">Instalează Vatra, pornește-l, deschide-l din bara laterală. Ghidul alege telefoanele și oamenii – fără YAML.</span></p><a href="https://github.com/RazvanR1/Vatra#installation">README →</a></li>
+      <li><span class="num">03</span><h3><span lang="en">Talk to it (optional)</span><span lang="ro">Vorbește cu el (opțional)</span></h3><p><span lang="en">Get "Vatra (voice / Assist)" from HACS and pick Vatra Jarvis as your conversation agent.</span><span lang="ro">Ia „Vatra (voice / Assist)” din HACS și alege Vatra Jarvis ca agent de conversație.</span></p><a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&amp;repository=Vatra&amp;category=integration">HACS →</a></li>
+    </ol>
+    <p class="fine"><span lang="en">Needs Home Assistant OS or Supervised. AI is optional – everything else works without it. In English, Romanian, Hungarian, Spanish and Italian.</span><span lang="ro">Are nevoie de Home Assistant OS sau Supervised. AI-ul e opțional – restul merge și fără. În engleză, română, maghiară, spaniolă și italiană.</span> <a href="https://github.com/RazvanR1/Vatra/blob/main/ha_home_brain/DOCS.ro.md"><span lang="en">Romanian guide</span><span lang="ro">Ghid în română</span></a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Vatra · MIT · RazvanR1</span>
+    <nav><a href="https://github.com/RazvanR1/Vatra">GitHub</a><a href="https://github.com/RazvanR1/Vatra/releases"><span lang="en">Releases</span><span lang="ro">Versiuni</span></a><a href="https://github.com/RazvanR1/Vatra/issues"><span lang="en">Issues</span><span lang="ro">Probleme</span></a><a href="https://razvanr1.github.io/HeatWise/">HeatWise</a><a href="https://buymeacoffee.com/razvanr1"><span lang="en">Buy me a coffee</span><span lang="ro">Cumpără-mi o cafea</span></a></nav>
+  </div>
+</footer>
+
+<script>
+  var ro = function () { return document.documentElement.dataset.lang === "ro"; };
+  var tr = function (en, r) { return ro() ? r : en; };
+  var NOTES = [
+    { t: ["New habit found", "Obicei nou găsit"], m: ["You turn on the hallway light around 18:40 on weekdays (12 of 14 days). Create an automation?", "Aprinzi lumina pe hol în jur de 18:40 în zilele lucrătoare (12 din 14 zile). Creez o automatizare?"], b: [["Create", "Creează"], ["Not a habit", "Nu e obicei"]] },
+    { t: ["Washing machine plug offline", "Priza mașinii de spălat e offline"], m: ["Unavailable since 14:02.", "Indisponibilă de la 14:02."], b: [["Ignore this device", "Ignoră dispozitivul"]] },
+    { t: ["New invoice: Hidroelectrica", "Factură nouă: Hidroelectrica"], m: ["267 lei for 231 kWh. 6% less per day than last time; most: the heat pump, 96 lei.", "267 lei pentru 231 kWh. Cu 6% mai puțin pe zi ca data trecută; cel mai mult: pompa de căldură, 96 lei."], b: [["OK", "OK"]] },
+    { t: ["The freezer runs more than usual", "Congelatorul merge mai mult ca de obicei"], m: ["64% of the time today, usually 41%. Is the door closed properly?", "64% din timp azi, de obicei 41%. E ușa bine închisă?"], b: [] },
+    { t: ["Vatra – November", "Vatra – noiembrie"], m: ["Electricity 245 lei (−8%), gas ~349 lei. 6 alerts, all fixed. 2 new automations.", "Curent 245 lei (−8%), gaz ~349 lei. 6 alerte, toate rezolvate. 2 automatizări noi."], b: [] },
+  ];
+  var CHAT = [
+    [["What did the server cost this month?", "Cât m-a costat serverul luna asta?"], ["About 10 lei so far – 8.7 kWh. The heat pump is the big one: 36 lei.", "Cam 10 lei până acum – 8,7 kWh. Cel mare e pompa de căldură: 36 de lei."]],
+    [["Is anyone home?", "E cineva acasă?"], ["Maria is home. Alex left work at 17:05 and should be here around 17:30.", "Maria e acasă. Alex a plecat de la serviciu la 17:05 și ar trebui să ajungă pe la 17:30."]],
+    [["Anything wrong?", "E ceva în neregulă?"], ["Only the washing machine plug, offline since 14:02. Everything else is fine.", "Doar priza mașinii de spălat, offline de la 14:02. În rest, totul e în regulă."]],
+  ];
+  var COSTS = [[["Heat pump", "Pompă de căldură"], 36.07], [["Fridge", "Frigider"], 14.33], [["Water heater", "Boiler"], 11.68], [["Home server", "Server"], 10.06], [["Washing machine", "Mașina de spălat"], 5.66]];
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var lei = function (v) { return (ro() ? v.toFixed(2).replace(".", ",") : v.toFixed(2)) + " lei"; };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var ni = 0, nt = null, ct = null, ci = 0;
+  function note() {
+    var box = document.getElementById("notes"), n = NOTES[ni % NOTES.length], k = ro() ? 1 : 0;
+    [].forEach.call(box.children, function (c) { c.classList.add("old"); });
+    var el = document.createElement("div");
+    el.className = "note";
+    el.innerHTML = '<div class="app"><img src="brand/icon.svg" alt="">Vatra · ' + tr("now", "acum") + '</div><b>' + esc(n.t[k]) + "</b>" + esc(n.m[k]) +
+      (n.b.length ? '<div class="btns">' + n.b.map(function (b) { return "<span>" + esc(b[k]) + "</span>"; }).join("") + "</div>" : "");
+    box.insertBefore(el, box.firstChild);
+    while (box.children.length > 2) box.removeChild(box.lastChild);
+    ni++;
+  }
+  function chat() {
+    var box = document.getElementById("chat"), c = CHAT[ci % CHAT.length], k = ro() ? 1 : 0;
+    box.innerHTML = '<div class="bubble me">' + esc(c[0][k]) + "</div>";
+    var bot = document.createElement("div");
+    bot.className = "bubble bot typing";
+    setTimeout(function () {
+      box.appendChild(bot);
+      var full = c[1][k], i = 0;
+      var step = function () {
+        i = Math.min(full.length, i + 3);
+        bot.textContent = full.slice(0, i);
+        if (i < full.length) setTimeout(step, reduce ? 0 : 28); else bot.classList.remove("typing");
+      };
+      step();
+    }, reduce ? 0 : 700);
+    ci++;
+  }
+  function costs() {
+    var box = document.getElementById("costs"), k = ro() ? 1 : 0, max = COSTS[0][1];
+    box.innerHTML = COSTS.map(function (c) { return '<div class="cost"><span>' + esc(c[0][k]) + '</span><div class="bar"><i data-w="' + (100 * c[1] / max) + '"></i></div><b>' + lei(c[1]) + "</b></div>"; }).join("");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { [].forEach.call(box.querySelectorAll("i"), function (i) { i.style.width = i.dataset.w + "%"; }); }); });
+  }
+  function clock() {
+    var d = new Date();
+    document.getElementById("date").textContent = d.toLocaleDateString(ro() ? "ro-RO" : "en-GB", { weekday: "long", day: "numeric", month: "long" });
+  }
+  function restart() {
+    clearInterval(nt); clearInterval(ct);
+    document.getElementById("notes").innerHTML = ""; ni = 0; ci = 0;
+    note(); chat(); costs(); clock();
+    if (!reduce) { nt = setInterval(note, 3200); ct = setInterval(chat, 6400); }
+    else { note(); note(); }
+  }
+  var setLang = function (lang) {
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("vatra-lang", lang); } catch (e) {}
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)); });
+    var f = document.getElementById("play-frame"), src = "demo.html?bare=1&lang=" + lang;
+    if (f.getAttribute("src") !== src) f.setAttribute("src", src);
+    document.getElementById("play-full").setAttribute("href", "demo.html?lang=" + lang);
+    restart();
+  };
+  (function () {
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 }) : null;
+    document.querySelectorAll(".reveal").forEach(function (r) { if (io) io.observe(r); else r.classList.add("in"); });
+  })();
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.setLang); }); });
+  setLang(document.documentElement.dataset.lang);
+  fetch("https://api.github.com/repos/RazvanR1/Vatra/releases/latest").then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.tag_name) document.getElementById("ver").textContent = "v" + j.tag_name.replace(/^v/i, ""); }).catch(function () {});
+</script>
+</body>
+</html>
